@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* G.A Tech Manager dark-first palette */
+    --background: 213 38% 7%; /* #0B1220 */
+    --background-soft: 217 33% 9%;
+    --foreground: 0 0% 100%;
+
+    --card: 222 27% 12%; /* #111827 */
+    --card-foreground: 0 0% 100%;
+    --card-soft: 217 33% 11%;
+
+    --popover: 222 27% 13%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 221 83% 53%; /* #2563EB */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 221 83% 48%;
+
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 220 14% 60%;
+
+    --accent: 217 33% 16%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%; /* #22C55E */
+    --success-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 221 83% 53%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 262 83% 58%;
+
+    --radius: 0.625rem;
+
+    --sidebar-width: 264px;
+    --sidebar-collapsed: 72px;
+  }
+
+  /* Light mode overrides */
+  .light {
+    --background: 0 0% 100%;
+    --background-soft: 220 14% 96%;
+    --foreground: 213 38% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 38% 10%;
+    --card-soft: 220 14% 96%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 38% 10%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 221 83% 48%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 213 38% 10%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 9% 40%;
+
+    --accent: 220 14% 90%;
+    --accent-foreground: 213 38% 10%;
+
+    --success: 142 71% 40%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 10%;
+    --info: 199 89% 42%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 221 83% 53%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 142 71% 40%;
+    --chart-3: 38 92% 45%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 262 83% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  html.light {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+  }
+  .gradient-primary {
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--primary)) 0%,
+      hsl(221 83% 42%) 100%
+    );
+  }
+  .glow-primary {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2),
+      0 8px 30px -8px hsl(var(--primary) / 0.45);
+  }
+}
+
+/* Kanban drag affordances */
+.kanban-dragging {
+  opacity: 0.4;
+}
+.kanban-drop-active {
+  background: hsl(var(--primary) / 0.08);
+  border-color: hsl(var(--primary) / 0.5);
+}
